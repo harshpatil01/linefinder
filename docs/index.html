@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Linefinder · Search across documents</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <strong>⌕ Linefinder</strong>
+      <nav>
+        <a href="#method">How it works</a
+        ><a href="https://github.com/harshpatil01/linefinder">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <small>Local document search</small>
+          <h1>Find the line you <em>remember.</em></h1>
+          <p>
+            Search across notes, reports and handovers. Open the surrounding
+            lines or save a list of matches.
+          </p>
+        </div>
+        <svg viewBox="0 0 310 175" aria-hidden="true">
+          <ellipse cx="145" cy="155" rx="131" ry="12" fill="#dfb26c" />
+          <g
+            stroke="#2b271f"
+            stroke-width="3"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path
+              d="M37 145L18 38Q17 29 27 29H90L108 47H220V145Z"
+              fill="#e77149"
+            />
+            <g transform="rotate(-9 115 85)">
+              <rect
+                x="53"
+                y="12"
+                width="115"
+                height="130"
+                rx="6"
+                fill="#fffbec"
+              />
+              <path d="M70 30h53M70 42h78M70 54h46" />
+            </g>
+            <g transform="rotate(8 170 80)">
+              <rect
+                x="112"
+                y="13"
+                width="107"
+                height="125"
+                rx="6"
+                fill="#fffbec"
+              />
+              <path d="M126 30h53M126 43h75" />
+            </g>
+            <path
+              d="M37 148l17-77q2-9 10-9h167q10 0 8 10l-18 76Z"
+              fill="#f3a834"
+            />
+            <path d="M81 86h55" stroke-width="8" stroke="#fff4cc" />
+            <path d="M230 110l47 41" stroke-width="19" />
+            <path d="M230 110l47 41" stroke-width="11" stroke="#da6841" />
+            <circle cx="205" cy="84" r="44" fill="#b9ded5" stroke-width="6" />
+            <path d="M181 74h43m-43 12h49m-49 12h27" stroke-width="5" />
+            <path d="M252 40l13-14m-21 2 4-17m15 43 19-4" />
+          </g>
+        </svg>
+      </section>
+      <section class="bar">
+        <input
+          type="search"
+          aria-label="Search documents"
+          id="query"
+          value="shipment"
+          maxlength="160"
+          placeholder="Search for a word or phrase…"
+          autocomplete="off"
+        />
+        <select aria-label="Match mode" id="mode">
+          <option value="all">All words</option>
+          <option value="any">Any word</option>
+          <option value="phrase">Exact phrase</option>
+        </select>
+        <button id="add">Add files ＋</button
+        ><button id="paste">Paste text</button
+        ><input
+          id="files"
+          hidden
+          type="file"
+          multiple
+          accept=".txt,.md,.log,.csv"
+        />
+      </section>
+      <div class="line">
+        <span id="status"></span
+        ><button class="link" id="reset">Clear &amp; restore sample</button>
+      </div>
+      <p role="alert" id="error"></p>
+      <div class="grid">
+        <aside>
+          <h2>Documents</h2>
+          <div id="docs"></div>
+          <p>TXT, MD, CSV or LOG · UTF-8<br />30 files · 1 MB combined</p>
+          <p>
+            Files stay in this tab. The first import replaces the fictional
+            examples.
+          </p>
+        </aside>
+        <section class="results">
+          <div class="line">
+            <h2 aria-live="polite" id="count"></h2>
+            <button class="link" id="export">Save matches ↓</button>
+          </div>
+          <div id="hits"></div>
+          <button id="more">Show more</button>
+        </section>
+      </div>
+      <section id="method">
+        <h2>How it works</h2>
+        <p>
+          An inverted index links each word to its lines. All words must appear
+          on the same line in any order. Any word accepts a single match. Exact
+          phrase looks for consecutive words in order. All modes ignore case and
+          punctuation. CSV files are searched as text.
+        </p>
+        <p>
+          This independent, AI-assisted browser extension to a C learning
+          project uses JavaScript. It indexes up to 120,000 words and 30,000
+          lines, with 10,000 characters per line. Reload to clear your
+          documents. Saved text includes file names and matching lines from the
+          current filter.
+        </p>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <h2>Add a note</h2>
+      <label
+        >Document name<input
+          id="name"
+          maxlength="80"
+          placeholder="Handover" /></label
+      ><label>Text<textarea id="text" rows="8"></textarea></label>
+      <p role="alert" id="warning"></p>
+      <button id="apply">Index note</button> <button id="cancel">Cancel</button>
+    </dialog>
+  </body>
+</html>
