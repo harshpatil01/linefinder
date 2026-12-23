@@ -1,4 +1,6 @@
-# Linefinder · Inverted Search
+# Linefinder
+
+**Document Search & Information Retrieval**
 
 Search local text files for a handover detail, compare matching lines across reports and save excerpts with source names and line numbers.
 
