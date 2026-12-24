@@ -12,6 +12,7 @@
     <meta name="twitter:title" content="Linefinder" />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.mjs"></script>
+    <script type="module" src="demo.mjs"></script>
   </head>
   <body>
     <header>
@@ -31,52 +32,23 @@
             lines or save a list of matches.
           </p>
         </div>
-        <svg viewBox="0 0 310 175" aria-hidden="true">
-          <ellipse cx="145" cy="155" rx="131" ry="12" fill="#dfb26c" />
-          <g
-            stroke="#2b271f"
-            stroke-width="3"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          >
-            <path
-              d="M37 145L18 38Q17 29 27 29H90L108 47H220V145Z"
-              fill="#e77149"
-            />
-            <g transform="rotate(-9 115 85)">
-              <rect
-                x="53"
-                y="12"
-                width="115"
-                height="130"
-                rx="6"
-                fill="#fffbec"
-              />
-              <path d="M70 30h53M70 42h78M70 54h46" />
-            </g>
-            <g transform="rotate(8 170 80)">
-              <rect
-                x="112"
-                y="13"
-                width="107"
-                height="125"
-                rx="6"
-                fill="#fffbec"
-              />
-              <path d="M126 30h53M126 43h75" />
-            </g>
-            <path
-              d="M37 148l17-77q2-9 10-9h167q10 0 8 10l-18 76Z"
-              fill="#f3a834"
-            />
-            <path d="M81 86h55" stroke-width="8" stroke="#fff4cc" />
-            <path d="M230 110l47 41" stroke-width="19" />
-            <path d="M230 110l47 41" stroke-width="11" stroke="#da6841" />
-            <circle cx="205" cy="84" r="44" fill="#b9ded5" stroke-width="6" />
-            <path d="M181 74h43m-43 12h49m-49 12h27" stroke-width="5" />
-            <path d="M252 40l13-14m-21 2 4-17m15 43 19-4" />
-          </g>
-        </svg>
+        <section class="demo" aria-labelledby="demo-title">
+          <div class="demo-head">
+            <h2 id="demo-title">Search preview</h2>
+            <span id="demo-meta"></span>
+          </div>
+          <div class="demo-box" aria-hidden="true">
+            <span class="demo-icon">⌕</span><span id="demo-query"></span
+            ><i class="caret"></i>
+          </div>
+          <ol id="demo-hits" aria-live="off"></ol>
+          <div class="demo-foot">
+            <span
+              >Example queries on the fictional notes · runs in this tab</span
+            >
+            <button type="button" id="demo-pause">Pause</button>
+          </div>
+        </section>
       </section>
       <section class="bar">
         <input
