@@ -42,13 +42,116 @@ a:hover,
   text-decoration: underline;
 }
 .hero {
-  background: #ffde9e;
-  border-radius: 22px 22px 0 0;
-  padding: 16px 4%;
+  background: #fffdf7;
+  border: 1px solid #e6dfcf;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  padding: 28px 28px 24px;
+  gap: 32px;
 }
-.hero svg {
-  width: 28%;
-  flex-shrink: 0;
+.hero > div:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.demo {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid #e6dfcf;
+  border-radius: 10px;
+  background: white;
+  padding: 12px 14px 10px;
+  font-size: 13px;
+}
+.demo-head,
+.demo-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.demo h2 {
+  font-size: 14px;
+  letter-spacing: -0.2px;
+}
+#demo-meta,
+.demo-foot {
+  font-size: 11.5px;
+  color: #6f6857;
+}
+.demo-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 8px 10px;
+  border: 1.5px solid #252b24;
+  border-radius: 8px;
+  font:
+    500 14px ui-monospace,
+    "SFMono-Regular",
+    Menlo,
+    monospace;
+  min-height: 38px;
+}
+.demo-icon {
+  color: #6f6857;
+}
+.caret {
+  width: 1.5px;
+  height: 16px;
+  background: #252b24;
+  margin-left: -6px;
+}
+#demo-hits {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  min-height: 132px;
+}
+#demo-hits li {
+  padding: 6px 2px;
+  border-top: 1px solid #f0ebdf;
+}
+#demo-hits small {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  color: #6f6857;
+  font-weight: 600;
+}
+#demo-hits .none {
+  color: #6f6857;
+}
+.demo-foot button {
+  font:
+    600 11.5px system-ui,
+    sans-serif;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid #ddd5c4;
+  background: white;
+  color: #252b24;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caret {
+    animation: caret 1s steps(1) infinite;
+  }
+  #demo-hits li {
+    animation: hit-in 0.35s ease both;
+  }
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes hit-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
 }
 small {
   font-size: 11px;
@@ -128,7 +231,7 @@ button:disabled {
 }
 .bar {
   background: #252b24;
-  border-radius: 0 0 22px 22px;
+  border-radius: 0 0 12px 12px;
   padding: 20px;
 }
 .bar input {
@@ -222,8 +325,9 @@ textarea {
   display: none;
 }
 @media (max-width: 850px) {
-  .hero svg {
-    display: none;
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
   }
   .hero {
     padding: 24px;
